@@ -1,25 +1,33 @@
 # Report contract
 
-Enforced by `tools/check-report.sh --strict` in CI on every PR.
+Every report README follows the same intake format. `tools/check-report.sh
+--strict` runs in CI — an incomplete report cannot merge.
 
-**Title** — `# <App name> — teardown report`
+## The toe tag (identity table)
 
-**Identity table** — every row filled; `unknown` is a valid honest value:
+Every report leads with a table identifying the body. Fill every row —
+`unknown` is an honest answer, a blank row is a missing one.
 
-| Field | Meaning |
+| Field | What it identifies |
 |---|---|
-| Target | package / binary / bundle identifier |
-| Version | version name + code/build |
-| SHA-256 | full 64-hex digest of the analyzed artifact |
-| Platform | Android, Windows, ELF, firmware… |
+| Target | package / binary / bundle id |
+| Version | name + build number |
+| SHA-256 | full 64-hex digest — this is what makes findings reproducible |
+| Platform | Android, iOS, desktop, firmware… |
 | Method | static / dynamic / both |
-| Analyzed | date or `unknown` |
-| Tools | what produced the analysis |
-| Obtained | where the artifact came from |
+| Analyzed | date, or `unknown` |
+| Tools | what did the cutting |
+| Obtained | where the body came from |
 | Analyst | who wrote it |
 
-**Sections** — `## What this is`, `## Findings`, `## Layout of this report`,
-`## Coverage`, `## Limitations`.
+## The Y-incision (required sections)
 
-**Coverage rows** — all 13 surface rows, each linked or marked `n/a — <why>`
-or `not examined`. Never blank.
+`## What this is` · `## Findings` · `## Layout of this report` ·
+`## Coverage` · `## Limitations` — all five, in every report.
+
+## The full-body scan (coverage)
+
+13 rows, one per surface an artifact can have. Each links to where it's
+covered or honestly says `n/a — <why>` / `not examined`. A blank row means
+the examination skipped it — which is exactly what the contract exists to
+prevent. See [[Coverage checklist]].

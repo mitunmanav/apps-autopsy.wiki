@@ -1,27 +1,35 @@
 # Methodology
 
-How the reports in this repo were produced.
+How the bodies get opened.
 
-## Toolchain
+## The golden rule
+
+**Don't run the patient.** Default is static analysis — the artifact is
+never executed. What can't be proven statically gets tagged `unk`, not
+guessed. Runtime claims need a documented dynamic pass.
+
+## Tools of the trade
 
 `tools/setup.sh` installs the basics (apktool, JADX). The existing reports
-were produced primarily with **REA** (an MCP reverse-engineering server
-wrapping JADX-headless 0.7.1, apktool, IL2CPP metadata analysis, ELF
-inspection) plus local runs of JADX 1.5.6, apktool, aapt2, baksmali,
-`unzip`, `keytool`, `strings` and `sha256sum`.
+were produced mostly with **REA** (an MCP reverse-engineering server over
+JADX-headless 0.7.1, apktool, IL2CPP metadata, ELF inspection) plus local
+JADX 1.5.6, apktool, aapt2, baksmali, `unzip`, `keytool`, `strings`,
+`sha256sum`.
 
-## Rules
+## Procedure
 
-- **Static analysis by default.** The artifact is never executed. Anything
-  not statically provable is tagged `unk` — runtime claims require a
-  dynamic-analysis pass documented as such.
-- **Identity first.** Record package/binary, version, and the full SHA-256
-  before anything else. Every claim must trace back to that artifact.
-- **Claim tags.** `obs` observed in the artifact · `inf` inferred from
-  evidence · `unk` unknown. Names alone are not behavior evidence.
-- **Evidence.** Keep evidence records/bundles with the report when your
-  tooling emits them — they are what makes claims checkable.
-- **Coverage.** Work the [[Coverage checklist]]: every row linked or
-  honestly marked `n/a` / `not examined`.
-- **No binaries, no decompiled source, no secrets** in the repo. Reports
-  and evidence only.
+1. **Toe tag first.** Package/binary, version, full SHA-256 — before
+   anything else. Every claim must trace to that artifact.
+2. **Tag every claim.** `obs` observed · `inf` inferred · `unk` unknown.
+   A class name alone is not proof of behavior.
+3. **Work the checklist.** All 13 [[Coverage checklist|coverage rows]] —
+   linked or honestly marked.
+4. **Keep the evidence.** If your tools emit evidence bundles, commit them.
+   They're what lets a second analyst check your work.
+5. **Nothing goes in the bag.** No binaries, no decompiled source, no
+   secrets in the repo — reports and evidence notes only.
+
+## Second opinion
+
+A report becomes **Verified** when another analyst reproduces its findings
+from the same hash. Nothing is verified yet — the morgue is waiting.
