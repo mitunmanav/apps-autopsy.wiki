@@ -9,5 +9,5 @@ format, and tools of the trade.
 - [[Glossary]] — slab, autopsy, second opinion, and other jargon
 
 **Repo:** https://github.com/mitunmanav/apps-autopsy
-**Want a target opened?** File a [request](https://github.com/mitunmanav/apps-autopsy/issues/new?template=request-autopsy.md).
+**Want something taken apart?** File a [request](https://github.com/mitunmanav/apps-autopsy/issues/new?template=request-autopsy.md).
 **Doing the cutting?** [Claim it](https://github.com/mitunmanav/apps-autopsy/issues/new?template=claim-an-app.md) first.
